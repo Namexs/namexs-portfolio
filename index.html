@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Portofolio Namexs, guru Matematika, mahasiswa, dan builder proyek Web3 serta konten digital." />
+    <link rel="icon" href="data:," />
+    <title>Namexs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f6f5;
+        --surface: #ffffff;
+        --surface-2: #e9efec;
+        --ink: #15211d;
+        --muted: #5b6b64;
+        --line: #d8e0db;
+        --accent: #0c6b5d;
+        --accent-ink: #ffffff;
+        --accent-soft: #dcebe5;
+        --warm: #d97706;
+        --shadow: 0 18px 45px rgba(21, 33, 29, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1411;
+          --surface: #141d19;
+          --surface-2: #1b2721;
+          --ink: #edf3f0;
+          --muted: #a7b6ae;
+          --line: #2a3831;
+          --accent: #35b79c;
+          --accent-ink: #07120e;
+          --accent-soft: #1d332b;
+          --warm: #f0a13c;
+          --shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      a { color: inherit; }
+      .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 40px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+      .brand-mark {
+        width: 34px; height: 34px;
+        display: grid; place-items: center;
+        border-radius: 10px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 17px;
+      }
+      .brand small {
+        display: block;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        font-weight: 400;
+        color: var(--muted);
+        letter-spacing: 0;
+        line-height: 1.2;
+      }
+      .nav-links { display: flex; align-items: center; gap: 6px; }
+      .nav-links a {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .nav-links a:hover { color: var(--ink); background: var(--surface-2); }
+
+      .hero { padding: 76px 0 64px; }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+        gap: 56px;
+        align-items: center;
+      }
+      .hello {
+        margin: 0 0 14px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--accent);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(44px, 7vw, 76px);
+        line-height: 1.02;
+        letter-spacing: -0.045em;
+        font-weight: 800;
+      }
+      h1 .dot { color: var(--warm); }
+      .lead {
+        margin: 24px 0 0;
+        max-width: 620px;
+        font-size: clamp(17px, 2.2vw, 20px);
+        color: var(--muted);
+      }
+      .lead strong { color: var(--ink); font-weight: 700; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+      .btn {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 20px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 160ms ease, border-color 160ms ease;
+      }
+      .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn .arrow { font-weight: 500; }
+
+      .profile-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: var(--shadow);
+      }
+      .profile-top {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      .avatar {
+        width: 64px; height: 64px; flex: 0 0 auto;
+        display: grid; place-items: center;
+        border-radius: 18px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 30px;
+        font-weight: 800;
+      }
+      .profile-top h2 { margin: 0; font-size: 22px; letter-spacing: -0.02em; line-height: 1.25; }
+      .profile-top p { margin: 3px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+      .roles { list-style: none; margin: 8px 0 0; padding: 0; }
+      .roles li {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 14px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14.5px;
+      }
+      .roles li:last-child { border-bottom: 0; padding-bottom: 2px; }
+      .roles span {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        color: var(--muted);
+        padding-top: 3px;
+      }
+      .roles b { font-weight: 650; }
+
+      section { padding: 56px 0; scroll-margin-top: 64px; }
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 30px;
+      }
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(30px, 4.5vw, 42px);
+        letter-spacing: -0.035em;
+        line-height: 1.12;
+      }
+      .section-head p { margin: 0; max-width: 420px; color: var(--muted); font-size: 15px; }
+
+      .about {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 28px 56px;
+        font-size: 16.5px;
+        color: var(--muted);
+      }
+      .about p { margin: 0; }
+      .about strong { color: var(--ink); }
+
+      .focus { border-top: 1px solid var(--line); }
+      .focus-row {
+        display: grid;
+        grid-template-columns: 64px 240px 1fr;
+        gap: 24px;
+        align-items: baseline;
+        padding: 24px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      .focus-row .no {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--accent);
+      }
+      .focus-row h3 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+      .focus-row p { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 620px; }
+
+      .projects { display: grid; gap: 18px; }
+      .project {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 30px;
+      }
+      .project.featured {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+      .project-head {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .project h3 {
+        margin: 0;
+        font-size: clamp(25px, 3.6vw, 34px);
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+      .project .kind {
+        flex: 0 0 auto;
+        margin-top: 4px;
+        padding: 5px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .featured .kind { border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent); color: var(--accent-ink); }
+      .project p {
+        margin: 14px 0 0;
+        max-width: 720px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      .featured p { color: color-mix(in srgb, var(--accent-ink) 86%, transparent); }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .tags span {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .featured .tags span {
+        background: color-mix(in srgb, var(--accent-ink) 16%, transparent);
+        color: var(--accent-ink);
+      }
+      .project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+      .project-links a {
+        min-height: 42px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .project-links a:hover { border-color: var(--accent); color: var(--accent); }
+      .featured .project-links a {
+        background: var(--accent-ink);
+        border-color: var(--accent-ink);
+        color: var(--accent);
+      }
+      .featured .project-links a.ghost {
+        background: transparent;
+        color: var(--accent-ink);
+        border-color: color-mix(in srgb, var(--accent-ink) 50%, transparent);
+      }
+      .featured .project-links a:hover { opacity: 0.88; color: var(--accent); }
+      .featured .project-links a.ghost:hover { color: var(--accent-ink); }
+
+      .socials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .social {
+        display: block;
+        min-height: 44px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+        text-decoration: none;
+        transition: transform 160ms ease, border-color 160ms ease;
+      }
+      .social:hover { transform: translateY(-2px); border-color: var(--accent); }
+      .social b { display: block; font-size: 18px; letter-spacing: -0.015em; }
+      .social span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; word-break: break-word; }
+      .social .go { margin-top: 16px; color: var(--accent); font-size: 14px; font-weight: 700; }
+
+      footer {
+        margin-top: 24px;
+        border-top: 1px solid var(--line);
+        padding: 30px 0 42px;
+      }
+      .footer-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .footer-row b { color: var(--ink); }
+      .footer-row .domain { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+
+      @media (max-width: 820px) {
+        .hero { padding: 48px 0 44px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+        .about { grid-template-columns: 1fr; gap: 16px; }
+        .focus-row { grid-template-columns: 44px 1fr; gap: 8px 16px; }
+        .focus-row p { grid-column: 2; }
+        .socials { grid-template-columns: 1fr; }
+        .section-head { display: block; }
+        .section-head p { margin-top: 10px; }
+        section { padding: 42px 0; }
+      }
+      @media (max-width: 560px) {
+        .wrap { width: calc(100% - 32px); }
+        .brand small { display: none; }
+        .nav-links a { padding: 6px 8px; font-size: 13.5px; }
+        .nav-links a:nth-child(2) { display: none; }
+        .profile-card, .project { padding: 24px 20px; border-radius: 20px; }
+        .roles li { grid-template-columns: 78px 1fr; }
+        .project-head { display: block; }
+        .project .kind { display: inline-block; margin-top: 12px; }
+        .actions .btn { flex: 1 1 auto; justify-content: center; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn, .social { transition: none; }
+        .btn:hover, .social:hover { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#atas" aria-label="Namexs, kembali ke atas">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>Namexs<small>namexs.loc.cc</small></span>
+        </a>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="#tentang">Tentang</a>
+          <a href="#fokus">Fokus</a>
+          <a href="#proyek">Proyek</a>
+          <a href="#tautan">Tautan</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="atas">
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="hello">Halo, perkenalkan</p>
+            <h1>Saya Namexs<span class="dot">.</span></h1>
+            <p class="lead">
+              Saya <strong>guru Matematika</strong> di MTs Tarbiyatul Falah, Panjalu, Sukabumi,
+              sekaligus <strong>mahasiswa Universitas Madani Nusantara</strong>. Di luar kelas,
+              saya membangun proyek Web3 dan membuat konten digital.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#proyek">Lihat proyek <span class="arrow" aria-hidden="true">&#8595;</span></a>
+              <a class="btn" href="https://github.com/Namexs" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">&#8599;</span></a>
+            </div>
+          </div>
+
+          <aside class="profile-card" aria-label="Ringkasan profil">
+            <div class="profile-top">
+              <div class="avatar" aria-hidden="true">N</div>
+              <div>
+                <h2>Namexs</h2>
+                <p>Guru, mahasiswa, dan builder</p>
+              </div>
+            </div>
+            <ul class="roles">
+              <li><span>Mengajar</span><b>Matematika di MTs Tarbiyatul Falah</b></li>
+              <li><span>Kuliah</span><b>Universitas Madani Nusantara</b></li>
+              <li><span>Membangun</span><b>Proyek Web3 dan konten digital</b></li>
+              <li><span>Berbasis</span><b>Panjalu, Sukabumi</b></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+
+      <section id="tentang">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Tentang saya</h2>
+          </div>
+          <div class="about">
+            <p>
+              Sehari-hari saya mengajar <strong>Matematika</strong> dan masih aktif kuliah.
+              Dua hal itu membuat saya terbiasa menjelaskan hal yang rumit dengan cara yang
+              lebih sederhana, baik di depan kelas maupun saat menulis dan membuat konten.
+            </p>
+            <p>
+              Di waktu lain, saya suka mencoba hal baru di dunia <strong>Web3</strong> dan
+              konten digital. Beberapa hasil coba-coba itu saya rapikan jadi proyek yang bisa
+              dibuka dan dipakai orang lain, seperti yang ada di bawah ini.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="fokus">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Fokus saat ini</h2>
+            <p>Tiga hal yang paling banyak mengisi waktu saya sekarang.</p>
+          </div>
+          <div class="focus">
+            <div class="focus-row">
+              <span class="no">01</span>
+              <h3>Pendidikan</h3>
+              <p>Mengajar Matematika di MTs Tarbiyatul Falah sambil menyelesaikan kuliah di Universitas Madani Nusantara.</p>
+            </div>
+            <div class="focus-row">
+              <span class="no">02</span>
+              <h3>Web3</h3>
+              <p>Membangun dan menguji proyek berbasis blockchain, terutama seputar identitas dan reputasi on-chain untuk agen.</p>
+            </div>
+            <div class="focus-row">
+              <span class="no">03</span>
+              <h3>Konten digital</h3>
+              <p>Mengelola akun konten keseharian dan menyiapkan alat bantu sederhana untuk membuat video pendek.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="proyek">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Proyek pilihan</h2>
+            <p>Yang sedang saya kerjakan dan bisa dilihat langsung.</p>
+          </div>
+
+          <div class="projects">
+            <article class="project featured">
+              <div class="project-head">
+                <h3>AGENTHUB</h3>
+                <span class="kind">Web3</span>
+              </div>
+              <p>
+                Platform aktivitas dan reputasi on-chain untuk pemegang Binance Agent ID.
+                Idenya sederhana: aktivitas agen yang selama ini tersebar bisa dicatat dan
+                dilihat dalam satu tempat, supaya reputasinya lebih mudah dibaca.
+              </p>
+              <div class="tags">
+                <span>Binance Agent ID</span>
+                <span>Reputasi on-chain</span>
+                <span>Platform web</span>
+              </div>
+              <div class="project-links">
+                <a href="https://agenthub-nine-nu.vercel.app" target="_blank" rel="noopener">Buka AGENTHUB <span aria-hidden="true">&#8599;</span></a>
+                <a class="ghost" href="https://github.com/Namexs/agenthub" target="_blank" rel="noopener">Lihat di GitHub <span aria-hidden="true">&#8599;</span></a>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-head">
+                <h3>Diary Sore</h3>
+                <span class="kind">Konten</span>
+              </div>
+              <p>
+                Akun Instagram dan Threads <b>diarysore.id</b> yang isinya keseharian dan
+                curhatan ringan. Ditulis santai, dekat dengan obrolan sehari-hari, dan
+                diposting rutin.
+              </p>
+              <div class="tags">
+                <span>Instagram</span>
+                <span>Threads</span>
+                <span>diarysore.id</span>
+              </div>
+              <div class="project-links">
+                <a href="https://www.threads.com/@diarysore.id" target="_blank" rel="noopener">Buka di Threads <span aria-hidden="true">&#8599;</span></a>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-head">
+                <h3>Reel Skills</h3>
+                <span class="kind">Open source</span>
+              </div>
+              <p>
+                Kumpulan skill di GitHub untuk membantu membuat video pendek. Saya buat
+                supaya proses bikin reel yang berulang bisa lebih cepat dan rapi.
+              </p>
+              <div class="tags">
+                <span>Video pendek</span>
+                <span>GitHub</span>
+                <span>Alat bantu</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Namexs/reel-skills" target="_blank" rel="noopener">Lihat di GitHub <span aria-hidden="true">&#8599;</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="tautan">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Temukan saya</h2>
+            <p>Cara paling gampang mengikuti yang sedang saya kerjakan.</p>
+          </div>
+          <div class="socials">
+            <a class="social" href="https://github.com/Namexs" target="_blank" rel="noopener">
+              <b>GitHub</b>
+              <span>github.com/Namexs</span>
+              <span class="go">Buka profil &#8599;</span>
+            </a>
+            <a class="social" href="https://x.com/ngaidrop" target="_blank" rel="noopener">
+              <b>X</b>
+              <span>x.com/ngaidrop</span>
+              <span class="go">Buka profil &#8599;</span>
+            </a>
+            <a class="social" href="https://www.threads.com/@diarysore.id" target="_blank" rel="noopener">
+              <b>Threads</b>
+              <span>threads.com/@diarysore.id</span>
+              <span class="go">Buka Diary Sore &#8599;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-row">
+        <span><b>Namexs</b> &middot; Guru Matematika dan builder</span>
+        <span class="domain">namexs.loc.cc</span>
+      </div>
+    </footer>
+  </body>
+</html>
