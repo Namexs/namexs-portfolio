@@ -699,6 +699,30 @@
         font-size: 16px;
       }
       .lock-input:focus { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+      .password-field { position: relative; }
+      .password-field .lock-input, .field .password-field input { padding-right: 56px; }
+      .toggle-password {
+        position: absolute;
+        top: 50%;
+        right: 5px;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .toggle-password:hover { color: var(--ink); background: var(--surface-2); }
+      .toggle-password:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .toggle-password svg { width: 22px; height: 22px; display: block; }
+      .toggle-password .icon-eye-off { display: none; }
+      .toggle-password[aria-pressed="true"] .icon-eye { display: none; }
+      .toggle-password[aria-pressed="true"] .icon-eye-off { display: block; }
       .lock-error { margin: 12px 0 0; color: var(--danger); font-size: 14px; font-weight: 600; }
       .lock-button {
         width: 100%;
@@ -778,7 +802,10 @@
         <p class="lock-name">Namexs<span class="dot">.</span></p>
         <p class="lock-text">Masukkan sandi untuk membuka portofolio.</p>
         <label class="lock-label" for="lockPassword">Sandi</label>
-        <input class="lock-input" id="lockPassword" name="password" type="password" autocomplete="current-password" placeholder="Masukkan sandi" required />
+        <div class="password-field">
+          <input class="lock-input" id="lockPassword" name="password" type="password" autocomplete="current-password" placeholder="Masukkan sandi" required />
+          <button class="toggle-password" type="button" data-toggle-password="lockPassword" aria-controls="lockPassword" aria-pressed="false" aria-label="Lihat sandi" title="Lihat sandi"><svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg></button>
+        </div>
         <p class="lock-error" id="lockError" role="alert" hidden>Sandi salah. Coba lagi.</p>
         <button class="lock-button" type="submit">Masuk</button>
       </form>
@@ -928,11 +955,17 @@
                 <form class="task-form" id="changePasswordForm" novalidate>
                   <div class="field">
                     <label for="newPassword">Sandi baru</label>
-                    <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" placeholder="Minimal 4 karakter" required />
+                    <div class="password-field">
+                      <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" placeholder="Minimal 4 karakter" required />
+                      <button class="toggle-password" type="button" data-toggle-password="newPassword" aria-controls="newPassword" aria-pressed="false" aria-label="Lihat sandi baru" title="Lihat sandi baru"><svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg></button>
+                    </div>
                   </div>
                   <div class="field">
                     <label for="confirmPassword">Ulangi sandi baru</label>
-                    <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Ketik lagi sandi barunya" required />
+                    <div class="password-field">
+                      <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Ketik lagi sandi barunya" required />
+                      <button class="toggle-password" type="button" data-toggle-password="confirmPassword" aria-controls="confirmPassword" aria-pressed="false" aria-label="Lihat ulangan sandi baru" title="Lihat ulangan sandi baru"><svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg></button>
+                    </div>
                   </div>
                   <p class="form-msg" id="changePasswordMsg" role="status" aria-live="polite" hidden></p>
                   <button class="add-btn" type="submit">Simpan sandi baru</button>
@@ -1102,6 +1135,36 @@
         var input = document.getElementById("lockPassword");
         var error = document.getElementById("lockError");
 
+        function setPasswordVisible(inputEl, visible) {
+          if (!inputEl) return;
+          inputEl.type = visible ? "text" : "password";
+          var btn = document.querySelector('[data-toggle-password="' + inputEl.id + '"]');
+          if (btn) {
+            btn.setAttribute("aria-pressed", visible ? "true" : "false");
+            var label = btn.getAttribute("data-label") || "sandi";
+            btn.setAttribute("aria-label", (visible ? "Sembunyikan " : "Lihat ") + label);
+            btn.setAttribute("title", (visible ? "Sembunyikan " : "Lihat ") + label);
+          }
+        }
+
+        var toggleButtons = document.querySelectorAll("[data-toggle-password]");
+        for (var t = 0; t < toggleButtons.length; t++) {
+          (function (btn) {
+            var label = (btn.getAttribute("aria-label") || "Lihat sandi").replace(/^Lihat /, "");
+            btn.setAttribute("data-label", label);
+            btn.addEventListener("click", function () {
+              var target = document.getElementById(btn.getAttribute("data-toggle-password"));
+              if (!target) return;
+              setPasswordVisible(target, target.type === "password");
+              target.focus({ preventScroll: true });
+              try {
+                var end = target.value.length;
+                target.setSelectionRange(end, end);
+              } catch (e) {}
+            });
+          })(toggleButtons[t]);
+        }
+
         function sha256Hex(ascii) {
           function rightRotate(value, amount) {
             return (value >>> amount) | (value << (32 - amount));
@@ -1212,6 +1275,7 @@
           if (value && sha256Hex(toUtf8ByteString(value)) === currentExpectedHash()) {
             error.hidden = true;
             input.value = "";
+            setPasswordVisible(input, false);
             unlock();
             var heading = document.querySelector("main h1");
             if (heading) {
@@ -1221,6 +1285,7 @@
           } else {
             error.hidden = false;
             input.value = "";
+            setPasswordVisible(input, false);
             input.focus({ preventScroll: true });
             form.classList.remove("shake");
             void form.offsetWidth;
@@ -1262,6 +1327,7 @@
             if (newValue !== confirmValue) {
               showChangeMsg("Sandi baru dan ulangannya belum sama. Coba ketik lagi.", true);
               confirmPasswordInput.value = "";
+              setPasswordVisible(confirmPasswordInput, false);
               confirmPasswordInput.focus();
               return;
             }
@@ -1273,6 +1339,8 @@
             }
             newPasswordInput.value = "";
             confirmPasswordInput.value = "";
+            setPasswordVisible(newPasswordInput, false);
+            setPasswordVisible(confirmPasswordInput, false);
             refreshPasswordStatus();
             showChangeMsg("Sandi baru tersimpan. Mulai sekarang gerbang sandi di perangkat ini memakai sandi baru itu.", false);
           });
@@ -1283,6 +1351,8 @@
             } catch (e) {}
             newPasswordInput.value = "";
             confirmPasswordInput.value = "";
+            setPasswordVisible(newPasswordInput, false);
+            setPasswordVisible(confirmPasswordInput, false);
             refreshPasswordStatus();
             showChangeMsg("Sudah kembali ke sandi bawaan untuk perangkat ini.", false);
           });
