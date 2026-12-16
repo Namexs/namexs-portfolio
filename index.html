@@ -359,6 +359,291 @@
       .footer-row b { color: var(--ink); }
       .footer-row .domain { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
 
+      .progres-summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 32px;
+        align-items: end;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 28px 30px;
+        box-shadow: var(--shadow);
+      }
+      .progres-date {
+        margin: 0;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--accent);
+      }
+      .progres-count {
+        margin: 6px 0 0;
+        font-size: clamp(24px, 3.6vw, 34px);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+      .progres-note { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
+      .progres-percent {
+        font-size: clamp(44px, 6vw, 64px);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        color: var(--accent);
+        text-align: right;
+      }
+      .progres-bar {
+        grid-column: 1 / -1;
+        height: 12px;
+        margin-top: 14px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        overflow: hidden;
+      }
+      .progres-bar-fill {
+        height: 100%;
+        width: 0;
+        border-radius: 999px;
+        background: var(--accent);
+        transition: width 320ms ease;
+      }
+      .progres-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+        gap: 22px;
+        align-items: start;
+        margin-top: 22px;
+      }
+      .progres-panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 26px;
+      }
+      .progres-panel + .progres-panel { margin-top: 22px; }
+      .progres-grid-secondary { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .progres-grid-secondary .progres-panel + .progres-panel { margin-top: 0; }
+      .progres-panel h3 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+      }
+      .progres-panel .panel-sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+      .progres-side { position: sticky; top: 86px; }
+      .task-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 18px 0 6px;
+      }
+      .filter-btn {
+        min-height: 40px;
+        padding: 7px 15px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--muted);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .filter-btn:hover { border-color: var(--accent); color: var(--ink); }
+      .filter-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+      .task-list { list-style: none; margin: 8px 0 0; padding: 0; }
+      .task-item {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 4px 14px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .task-item:last-child { border-bottom: 0; padding-bottom: 4px; }
+      .task-check {
+        width: 24px;
+        height: 24px;
+        margin: 3px 0 0;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+      .task-title { font-size: 16px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+      .task-item.done .task-title { color: var(--muted); text-decoration: line-through; }
+      .task-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .task-cat {
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .task-note { margin: 6px 0 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+      .task-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .status-select {
+        min-height: 40px;
+        padding: 7px 32px 7px 13px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .status-select:focus, .filter-btn:focus-visible, .task-btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .task-btn {
+        min-height: 40px;
+        padding: 7px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .task-btn:hover { border-color: var(--accent); }
+      .task-btn.move {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+      .task-btn.delete { color: var(--danger); }
+      .task-btn.delete:hover { border-color: var(--danger); }
+      .task-btn.confirm-delete {
+        background: var(--danger);
+        border-color: var(--danger);
+        color: #ffffff;
+      }
+      .confirm-text { font-size: 13.5px; font-weight: 700; color: var(--danger); }
+      .task-empty {
+        margin: 18px 0 4px;
+        padding: 26px 20px;
+        border: 1px dashed var(--line);
+        border-radius: 16px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .task-empty b { display: block; margin-bottom: 4px; color: var(--ink); font-size: 16px; }
+      .task-empty .task-btn { margin-top: 14px; }
+      .overdue-panel { border-color: color-mix(in srgb, var(--warm) 45%, var(--line)); }
+      .overdue-panel h3 { color: var(--warm); }
+      .task-form { margin-top: 18px; display: grid; gap: 14px; }
+      .field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+      .field .optional { color: var(--muted); font-weight: 500; }
+      .field input, .field select, .field textarea {
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 14px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+        font-size: 15.5px;
+      }
+      .field textarea { min-height: 72px; resize: vertical; }
+      .field input:focus, .field select:focus, .field textarea:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+        border-color: var(--accent);
+      }
+      .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .add-btn {
+        min-height: 50px;
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .add-btn:hover { opacity: 0.92; }
+      .form-msg { margin: 0; font-size: 14px; font-weight: 600; color: var(--accent); }
+      .form-msg.error { color: var(--danger); }
+      .storage-note { margin: 16px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+      .password-status { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+      .reset-btn {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: 14.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+      .reset-btn:focus-visible, .add-btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .history-list { list-style: none; margin: 14px 0 0; padding: 0; }
+      .history-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 6px 14px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .history-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+      .history-date { font-weight: 650; }
+      .history-date .today-tag {
+        margin-left: 7px;
+        padding: 1px 8px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 11.5px;
+        font-weight: 800;
+        vertical-align: 1px;
+      }
+      .history-count {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .history-percent { min-width: 44px; text-align: right; font-weight: 800; color: var(--accent); }
+      .history-bar {
+        grid-column: 1 / -1;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        overflow: hidden;
+      }
+      .history-bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
 
       .lock { display: none; }
       html.locked header, html.locked main, html.locked footer { display: none; }
@@ -452,12 +737,18 @@
         .section-head { display: block; }
         .section-head p { margin-top: 10px; }
         section { padding: 42px 0; }
+        .progres-grid { grid-template-columns: 1fr; }
+        .progres-side { position: static; }
       }
       @media (max-width: 560px) {
         .wrap { width: calc(100% - 32px); }
         .brand small { display: none; }
         .nav-links a { padding: 6px 8px; font-size: 13.5px; }
-        .nav-links a:nth-child(2) { display: none; }
+        .nav-links a:nth-child(2), .nav-links a:nth-child(3) { display: none; }
+        .progres-summary { padding: 24px 20px; }
+        .progres-panel { padding: 22px 18px; border-radius: 20px; }
+        .field-row { grid-template-columns: 1fr; }
+        .task-controls .status-select { flex: 1 1 150px; }
         .profile-card, .project { padding: 24px 20px; border-radius: 20px; }
         .roles li { grid-template-columns: 78px 1fr; }
         .project-head { display: block; }
@@ -468,6 +759,7 @@
         html { scroll-behavior: auto; }
         .btn, .social { transition: none; }
         .btn:hover, .social:hover { transform: none; }
+        .progres-bar-fill { transition: none; }
       }
     </style>
     <script>
@@ -498,6 +790,7 @@
           <span>Namexs<small>namexs.loc.cc</small></span>
         </a>
         <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="#progres">Progres</a>
           <a href="#tentang">Tentang</a>
           <a href="#fokus">Fokus</a>
           <a href="#proyek">Proyek</a>
@@ -518,8 +811,8 @@
               saya membangun proyek Web3 dan membuat konten digital.
             </p>
             <div class="actions">
-              <a class="btn primary" href="#proyek">Lihat proyek <span class="arrow" aria-hidden="true">&#8595;</span></a>
-              <a class="btn" href="https://github.com/Namexs" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">&#8599;</span></a>
+              <a class="btn primary" href="#progres">Progres hari ini <span class="arrow" aria-hidden="true">&#8595;</span></a>
+              <a class="btn" href="#proyek">Lihat proyek <span class="arrow" aria-hidden="true">&#8595;</span></a>
             </div>
           </div>
 
@@ -540,6 +833,116 @@
           </aside>
         </div>
       </div>
+
+      <section id="progres">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Progres harian</h2>
+            <p>Catat tugasmu, tandai yang sudah beres, dan lihat sisa pekerjaan hari ini dengan cepat.</p>
+          </div>
+
+          <div class="progres-summary">
+            <div>
+              <p class="progres-date" id="summaryDate">Hari ini</p>
+              <p class="progres-count" id="summaryCount">0 dari 0 tugas selesai</p>
+              <p class="progres-note" id="summaryNote">Belum ada tugas hari ini. Tambahkan tugas pertamamu di bawah.</p>
+            </div>
+            <div class="progres-percent" id="summaryPercent">0%</div>
+            <div class="progres-bar" role="progressbar" aria-label="Persentase tugas selesai hari ini" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="summaryBar">
+              <div class="progres-bar-fill" id="summaryBarFill"></div>
+            </div>
+          </div>
+
+          <div class="progres-grid">
+            <div>
+              <div class="progres-panel overdue-panel" id="overduePanel" hidden>
+                <h3>Belum selesai kemarin atau sebelumnya</h3>
+                <p class="panel-sub">Tugas lama yang belum beres. Selesaikan sekarang, atau pindahkan ke hari ini.</p>
+                <ul class="task-list" id="overdueList"></ul>
+              </div>
+
+              <div class="progres-panel">
+                <h3>Tugas hari ini</h3>
+                <div class="task-filters" role="group" aria-label="Saring tugas hari ini">
+                  <button type="button" class="filter-btn active" data-filter="semua" aria-pressed="true">Semua</button>
+                  <button type="button" class="filter-btn" data-filter="belum" aria-pressed="false">Belum</button>
+                  <button type="button" class="filter-btn" data-filter="sedang" aria-pressed="false">Sedang</button>
+                  <button type="button" class="filter-btn" data-filter="selesai" aria-pressed="false">Selesai</button>
+                </div>
+                <ul class="task-list" id="todayList"></ul>
+                <div class="task-empty" id="todayEmpty">
+                  <b id="todayEmptyTitle">Belum ada tugas hari ini</b>
+                  <span id="todayEmptyText">Santai dulu, atau tambahkan tugas pertamamu lewat form di samping.</span>
+                  <br />
+                  <button type="button" class="task-btn move" id="emptyAddBtn">Tambah tugas</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="progres-side">
+              <div class="progres-panel" id="formPanel">
+                <h3>Tambah tugas</h3>
+                <form class="task-form" id="taskForm" novalidate>
+                  <div class="field">
+                    <label for="taskTitle">Judul tugas</label>
+                    <input id="taskTitle" name="title" type="text" placeholder="Contoh: menyiapkan soal ulangan" autocomplete="off" required />
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="taskCategory">Kategori</label>
+                      <select id="taskCategory" name="category">
+                        <option>Mengajar</option>
+                        <option>Kuliah</option>
+                        <option>Proyek</option>
+                        <option>Konten</option>
+                        <option>Pribadi</option>
+                        <option>Lainnya</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="taskDate">Tanggal</label>
+                      <input id="taskDate" name="date" type="date" required />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="taskNote">Catatan singkat <span class="optional">(opsional)</span></label>
+                    <textarea id="taskNote" name="note" placeholder="Detail kecil yang perlu diingat"></textarea>
+                  </div>
+                  <p class="form-msg" id="formMsg" role="status" aria-live="polite" hidden></p>
+                  <button class="add-btn" type="submit">Simpan tugas</button>
+                </form>
+                <p class="storage-note">Data tersimpan di browser perangkat ini, jadi tetap ada setelah halaman dimuat ulang di perangkat yang sama. Data tidak ikut pindah ke perangkat lain.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="progres-grid progres-grid-secondary">
+              <div class="progres-panel">
+                <h3>Riwayat 7 hari terakhir</h3>
+                <ul class="history-list" id="historyList"></ul>
+              </div>
+
+              <div class="progres-panel">
+                <h3>Ganti sandi</h3>
+                <p class="password-status" id="passwordStatus">Saat ini gerbang sandi memakai sandi bawaan.</p>
+                <form class="task-form" id="changePasswordForm" novalidate>
+                  <div class="field">
+                    <label for="newPassword">Sandi baru</label>
+                    <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" placeholder="Minimal 4 karakter" required />
+                  </div>
+                  <div class="field">
+                    <label for="confirmPassword">Ulangi sandi baru</label>
+                    <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Ketik lagi sandi barunya" required />
+                  </div>
+                  <p class="form-msg" id="changePasswordMsg" role="status" aria-live="polite" hidden></p>
+                  <button class="add-btn" type="submit">Simpan sandi baru</button>
+                </form>
+                <button class="reset-btn" type="button" id="resetPasswordBtn">Kembali ke sandi bawaan</button>
+                <p class="storage-note">Sandi baru hanya berlaku di browser perangkat ini dan disimpan dalam bentuk hash, bukan sandi aslinya. Di perangkat lain gerbangnya tetap memakai sandi bawaan. Kalau lupa sandi baru, hapus data browser situs ini supaya kembali ke sandi bawaan.</p>
+              </div>
+          </div>
+        </div>
+      </section>
 
       <section id="tentang">
         <div class="wrap">
@@ -694,6 +1097,7 @@
     <script>
       (function () {
         var EXPECTED_HASH = "de1f17cdcd082f4276a101f65ad2d1398d757a9c2ca52d0f815b10380f053b08";
+        var PASSWORD_HASH_KEY = "namexs-password-hash-v1";
         var form = document.getElementById("lockForm");
         var input = document.getElementById("lockPassword");
         var error = document.getElementById("lockError");
@@ -778,6 +1182,18 @@
           }
         }
 
+        function storedPasswordHash() {
+          try {
+            var stored = localStorage.getItem(PASSWORD_HASH_KEY);
+            if (stored && /^[a-f0-9]{64}$/.test(stored)) return stored;
+          } catch (e) {}
+          return null;
+        }
+
+        function currentExpectedHash() {
+          return storedPasswordHash() || EXPECTED_HASH;
+        }
+
         function unlock() {
           document.documentElement.classList.remove("locked");
           document.documentElement.classList.add("unlocked");
@@ -793,7 +1209,7 @@
         form.addEventListener("submit", function (event) {
           event.preventDefault();
           var value = input.value.trim();
-          if (value && sha256Hex(toUtf8ByteString(value)) === EXPECTED_HASH) {
+          if (value && sha256Hex(toUtf8ByteString(value)) === currentExpectedHash()) {
             error.hidden = true;
             input.value = "";
             unlock();
@@ -811,6 +1227,492 @@
             form.classList.add("shake");
           }
         });
+
+        var changeForm = document.getElementById("changePasswordForm");
+        var newPasswordInput = document.getElementById("newPassword");
+        var confirmPasswordInput = document.getElementById("confirmPassword");
+        var changeMsg = document.getElementById("changePasswordMsg");
+        var resetPasswordBtn = document.getElementById("resetPasswordBtn");
+        var passwordStatus = document.getElementById("passwordStatus");
+
+        function showChangeMsg(text, isError) {
+          changeMsg.textContent = text;
+          changeMsg.className = "form-msg" + (isError ? " error" : "");
+          changeMsg.hidden = false;
+        }
+
+        function refreshPasswordStatus() {
+          passwordStatus.textContent = storedPasswordHash()
+            ? "Saat ini gerbang sandi memakai sandi buatanmu di perangkat ini."
+            : "Saat ini gerbang sandi memakai sandi bawaan.";
+        }
+
+        if (changeForm && newPasswordInput && confirmPasswordInput && changeMsg && resetPasswordBtn && passwordStatus) {
+          refreshPasswordStatus();
+
+          changeForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var newValue = newPasswordInput.value.trim();
+            var confirmValue = confirmPasswordInput.value.trim();
+            if (newValue.length < 4) {
+              showChangeMsg("Sandi baru minimal 4 karakter ya.", true);
+              newPasswordInput.focus();
+              return;
+            }
+            if (newValue !== confirmValue) {
+              showChangeMsg("Sandi baru dan ulangannya belum sama. Coba ketik lagi.", true);
+              confirmPasswordInput.value = "";
+              confirmPasswordInput.focus();
+              return;
+            }
+            try {
+              localStorage.setItem(PASSWORD_HASH_KEY, sha256Hex(toUtf8ByteString(newValue)));
+            } catch (e) {
+              showChangeMsg("Browser menolak menyimpan sandi baru di perangkat ini.", true);
+              return;
+            }
+            newPasswordInput.value = "";
+            confirmPasswordInput.value = "";
+            refreshPasswordStatus();
+            showChangeMsg("Sandi baru tersimpan. Mulai sekarang gerbang sandi di perangkat ini memakai sandi baru itu.", false);
+          });
+
+          resetPasswordBtn.addEventListener("click", function () {
+            try {
+              localStorage.removeItem(PASSWORD_HASH_KEY);
+            } catch (e) {}
+            newPasswordInput.value = "";
+            confirmPasswordInput.value = "";
+            refreshPasswordStatus();
+            showChangeMsg("Sudah kembali ke sandi bawaan untuk perangkat ini.", false);
+          });
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        var STORAGE_KEY = "namexs-progres-harian-v1";
+        var CATEGORIES = ["Mengajar", "Kuliah", "Proyek", "Konten", "Pribadi", "Lainnya"];
+        var STATUS_LABELS = { belum: "Belum", sedang: "Sedang dikerjakan", selesai: "Selesai" };
+        var DAY_NAMES = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+        var DAY_SHORT = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+        var MONTH_NAMES = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        var MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+        var summaryDate = document.getElementById("summaryDate");
+        var summaryCount = document.getElementById("summaryCount");
+        var summaryNote = document.getElementById("summaryNote");
+        var summaryPercent = document.getElementById("summaryPercent");
+        var summaryBar = document.getElementById("summaryBar");
+        var summaryBarFill = document.getElementById("summaryBarFill");
+        var overduePanel = document.getElementById("overduePanel");
+        var overdueList = document.getElementById("overdueList");
+        var todayList = document.getElementById("todayList");
+        var todayEmpty = document.getElementById("todayEmpty");
+        var todayEmptyTitle = document.getElementById("todayEmptyTitle");
+        var todayEmptyText = document.getElementById("todayEmptyText");
+        var emptyAddBtn = document.getElementById("emptyAddBtn");
+        var historyList = document.getElementById("historyList");
+        var form = document.getElementById("taskForm");
+        var titleInput = document.getElementById("taskTitle");
+        var categorySelect = document.getElementById("taskCategory");
+        var dateInput = document.getElementById("taskDate");
+        var noteInput = document.getElementById("taskNote");
+        var formMsg = document.getElementById("formMsg");
+        var filterButtons = document.querySelectorAll(".filter-btn");
+
+        var activeFilter = "semua";
+        var confirmingDeleteId = null;
+        var lastRenderedDay = todayKey();
+
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function dateKey(d) {
+          return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+        }
+        function todayKey() { return dateKey(new Date()); }
+        function parseKey(key) {
+          var parts = key.split("-");
+          return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        }
+        function addDays(key, amount) {
+          var d = parseKey(key);
+          d.setDate(d.getDate() + amount);
+          return dateKey(d);
+        }
+        function formatLong(key) {
+          var d = parseKey(key);
+          return DAY_NAMES[d.getDay()] + ", " + d.getDate() + " " + MONTH_NAMES[d.getMonth()] + " " + d.getFullYear();
+        }
+        function formatShort(key) {
+          var d = parseKey(key);
+          return DAY_SHORT[d.getDay()] + ", " + d.getDate() + " " + MONTH_SHORT[d.getMonth()];
+        }
+        function percentOf(done, total) {
+          return total === 0 ? 0 : Math.round((done / total) * 100);
+        }
+
+        function loadTasks() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return [];
+            return parsed.filter(function (t) {
+              return t && typeof t.id === "string" && typeof t.title === "string" && t.title.trim() !== ""
+                && /^\d{4}-\d{2}-\d{2}$/.test(t.date || "")
+                && STATUS_LABELS.hasOwnProperty(t.status);
+            }).map(function (t) {
+              return {
+                id: t.id,
+                title: t.title,
+                category: CATEGORIES.indexOf(t.category) >= 0 ? t.category : "Lainnya",
+                date: t.date,
+                note: typeof t.note === "string" ? t.note : "",
+                status: t.status,
+                createdAt: typeof t.createdAt === "number" ? t.createdAt : 0
+              };
+            });
+          } catch (e) {
+            return [];
+          }
+        }
+
+        var tasks = loadTasks();
+
+        function saveTasks() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function findTask(id) {
+          for (var i = 0; i < tasks.length; i++) {
+            if (tasks[i].id === id) return tasks[i];
+          }
+          return null;
+        }
+
+        function updateTask(id, changes) {
+          var task = findTask(id);
+          if (!task) return;
+          for (var key in changes) task[key] = changes[key];
+          saveTasks();
+          render();
+        }
+
+        function buildTaskItem(task, isOverdue) {
+          var li = document.createElement("li");
+          li.className = "task-item" + (task.status === "selesai" ? " done" : "");
+
+          var checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.className = "task-check";
+          checkbox.checked = task.status === "selesai";
+          checkbox.setAttribute("aria-label", "Tandai selesai: " + task.title);
+          checkbox.addEventListener("change", function () {
+            updateTask(task.id, { status: checkbox.checked ? "selesai" : "belum" });
+          });
+          li.appendChild(checkbox);
+
+          var body = document.createElement("div");
+
+          var title = document.createElement("div");
+          title.className = "task-title";
+          title.textContent = task.title;
+          body.appendChild(title);
+
+          var meta = document.createElement("div");
+          meta.className = "task-meta";
+          var cat = document.createElement("span");
+          cat.className = "task-cat";
+          cat.textContent = task.category;
+          meta.appendChild(cat);
+          if (isOverdue) {
+            var from = document.createElement("span");
+            from.textContent = "dari " + formatShort(task.date) + " " + parseKey(task.date).getFullYear();
+            meta.appendChild(from);
+          }
+          body.appendChild(meta);
+
+          if (task.note) {
+            var note = document.createElement("p");
+            note.className = "task-note";
+            note.textContent = task.note;
+            body.appendChild(note);
+          }
+
+          var controls = document.createElement("div");
+          controls.className = "task-controls";
+
+          if (confirmingDeleteId === task.id) {
+            var confirmText = document.createElement("span");
+            confirmText.className = "confirm-text";
+            confirmText.textContent = "Hapus tugas ini?";
+            controls.appendChild(confirmText);
+
+            var yesBtn = document.createElement("button");
+            yesBtn.type = "button";
+            yesBtn.className = "task-btn confirm-delete";
+            yesBtn.textContent = "Ya, hapus";
+            yesBtn.addEventListener("click", function () {
+              tasks = tasks.filter(function (t) { return t.id !== task.id; });
+              confirmingDeleteId = null;
+              saveTasks();
+              render();
+            });
+            controls.appendChild(yesBtn);
+
+            var cancelBtn = document.createElement("button");
+            cancelBtn.type = "button";
+            cancelBtn.className = "task-btn";
+            cancelBtn.textContent = "Batal";
+            cancelBtn.addEventListener("click", function () {
+              confirmingDeleteId = null;
+              render();
+            });
+            controls.appendChild(cancelBtn);
+          } else {
+            var select = document.createElement("select");
+            select.className = "status-select";
+            select.setAttribute("aria-label", "Status tugas: " + task.title);
+            ["belum", "sedang", "selesai"].forEach(function (value) {
+              var option = document.createElement("option");
+              option.value = value;
+              option.textContent = STATUS_LABELS[value];
+              select.appendChild(option);
+            });
+            select.value = task.status;
+            select.addEventListener("change", function () {
+              updateTask(task.id, { status: select.value });
+            });
+            controls.appendChild(select);
+
+            if (isOverdue) {
+              var moveBtn = document.createElement("button");
+              moveBtn.type = "button";
+              moveBtn.className = "task-btn move";
+              moveBtn.textContent = "Pindah ke hari ini";
+              moveBtn.addEventListener("click", function () {
+                updateTask(task.id, { date: todayKey() });
+              });
+              controls.appendChild(moveBtn);
+            }
+
+            var deleteBtn = document.createElement("button");
+            deleteBtn.type = "button";
+            deleteBtn.className = "task-btn delete";
+            deleteBtn.textContent = "Hapus";
+            deleteBtn.setAttribute("aria-label", "Hapus tugas: " + task.title);
+            deleteBtn.addEventListener("click", function () {
+              confirmingDeleteId = task.id;
+              render();
+            });
+            controls.appendChild(deleteBtn);
+          }
+
+          body.appendChild(controls);
+          li.appendChild(body);
+          return li;
+        }
+
+        function render() {
+          var today = todayKey();
+          lastRenderedDay = today;
+
+          var todayTasks = tasks.filter(function (t) { return t.date === today; })
+            .sort(function (a, b) { return a.createdAt - b.createdAt; });
+          var overdueTasks = tasks.filter(function (t) { return t.date < today && t.status !== "selesai"; })
+            .sort(function (a, b) {
+              if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+              return a.createdAt - b.createdAt;
+            });
+
+          var doneCount = todayTasks.filter(function (t) { return t.status === "selesai"; }).length;
+          var totalCount = todayTasks.length;
+          var percent = percentOf(doneCount, totalCount);
+
+          summaryDate.textContent = formatLong(today);
+          summaryCount.textContent = doneCount + " dari " + totalCount + " tugas selesai";
+          summaryPercent.textContent = percent + "%";
+          summaryBarFill.style.width = percent + "%";
+          summaryBar.setAttribute("aria-valuenow", String(percent));
+
+          var noteText;
+          if (totalCount === 0) {
+            noteText = "Belum ada tugas hari ini. Tambahkan tugas pertamamu di bawah.";
+          } else if (doneCount === totalCount) {
+            noteText = "Semua tugas hari ini beres. Kerja bagus.";
+          } else {
+            noteText = "Masih ada " + (totalCount - doneCount) + " tugas yang belum selesai hari ini.";
+          }
+          if (overdueTasks.length > 0) {
+            noteText += " Ada juga " + overdueTasks.length + " tugas lama yang belum beres.";
+          }
+          summaryNote.textContent = noteText;
+
+          overduePanel.hidden = overdueTasks.length === 0;
+          overdueList.textContent = "";
+          overdueTasks.forEach(function (task) {
+            overdueList.appendChild(buildTaskItem(task, true));
+          });
+
+          var visibleTasks = activeFilter === "semua"
+            ? todayTasks
+            : todayTasks.filter(function (t) { return t.status === activeFilter; });
+          todayList.textContent = "";
+          visibleTasks.forEach(function (task) {
+            todayList.appendChild(buildTaskItem(task, false));
+          });
+
+          if (visibleTasks.length === 0) {
+            todayEmpty.hidden = false;
+            if (totalCount === 0) {
+              todayEmptyTitle.textContent = "Belum ada tugas hari ini";
+              todayEmptyText.textContent = "Santai dulu, atau tambahkan tugas pertamamu lewat form tambah tugas.";
+              emptyAddBtn.hidden = false;
+            } else if (activeFilter === "belum") {
+              todayEmptyTitle.textContent = "Tidak ada tugas berstatus Belum";
+              todayEmptyText.textContent = "Semua tugas hari ini sudah mulai dikerjakan atau selesai.";
+              emptyAddBtn.hidden = true;
+            } else if (activeFilter === "sedang") {
+              todayEmptyTitle.textContent = "Tidak ada tugas yang sedang dikerjakan";
+              todayEmptyText.textContent = "Ubah status salah satu tugas jadi Sedang dikerjakan kalau mulai mengerjakannya.";
+              emptyAddBtn.hidden = true;
+            } else {
+              todayEmptyTitle.textContent = "Belum ada tugas yang selesai";
+              todayEmptyText.textContent = "Tandai tugas yang beres supaya muncul di sini.";
+              emptyAddBtn.hidden = true;
+            }
+          } else {
+            todayEmpty.hidden = true;
+          }
+
+          historyList.textContent = "";
+          for (var i = 0; i < 7; i++) {
+            var key = addDays(today, -i);
+            var dayTasks = tasks.filter(function (t) { return t.date === key; });
+            var dayDone = dayTasks.filter(function (t) { return t.status === "selesai"; }).length;
+            var dayPercent = percentOf(dayDone, dayTasks.length);
+
+            var item = document.createElement("li");
+            item.className = "history-item";
+
+            var dateSpan = document.createElement("span");
+            dateSpan.className = "history-date";
+            dateSpan.textContent = formatShort(key);
+            if (i === 0) {
+              var tag = document.createElement("span");
+              tag.className = "today-tag";
+              tag.textContent = "Hari ini";
+              dateSpan.appendChild(tag);
+            }
+            item.appendChild(dateSpan);
+
+            var countSpan = document.createElement("span");
+            countSpan.className = "history-count";
+            countSpan.textContent = dayDone + "/" + dayTasks.length + " selesai";
+            item.appendChild(countSpan);
+
+            var percentSpan = document.createElement("span");
+            percentSpan.className = "history-percent";
+            percentSpan.textContent = dayPercent + "%";
+            item.appendChild(percentSpan);
+
+            var bar = document.createElement("div");
+            bar.className = "history-bar";
+            var fill = document.createElement("div");
+            fill.className = "history-bar-fill";
+            fill.style.width = dayPercent + "%";
+            bar.appendChild(fill);
+            item.appendChild(bar);
+
+            historyList.appendChild(item);
+          }
+        }
+
+        function showFormMsg(text, isError) {
+          formMsg.textContent = text;
+          formMsg.className = "form-msg" + (isError ? " error" : "");
+          formMsg.hidden = false;
+        }
+
+        filterButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeFilter = btn.getAttribute("data-filter");
+            filterButtons.forEach(function (other) {
+              var isActive = other === btn;
+              other.classList.toggle("active", isActive);
+              other.setAttribute("aria-pressed", isActive ? "true" : "false");
+            });
+            render();
+          });
+        });
+
+        emptyAddBtn.addEventListener("click", function () {
+          document.getElementById("formPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+          window.setTimeout(function () { titleInput.focus({ preventScroll: true }); }, 350);
+        });
+
+        titleInput.addEventListener("input", function () {
+          formMsg.hidden = true;
+        });
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var title = titleInput.value.trim();
+          var date = dateInput.value;
+          if (!title) {
+            showFormMsg("Isi judul tugasnya dulu ya.", true);
+            titleInput.focus();
+            return;
+          }
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+            showFormMsg("Pilih tanggal tugasnya dulu ya.", true);
+            dateInput.focus();
+            return;
+          }
+          tasks.push({
+            id: "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+            title: title,
+            category: categorySelect.value,
+            date: date,
+            note: noteInput.value.trim(),
+            status: "belum",
+            createdAt: Date.now()
+          });
+          var saved = saveTasks();
+          titleInput.value = "";
+          noteInput.value = "";
+          dateInput.value = todayKey();
+          if (date === todayKey()) {
+            activeFilter = "semua";
+            filterButtons.forEach(function (btn) {
+              var isActive = btn.getAttribute("data-filter") === "semua";
+              btn.classList.toggle("active", isActive);
+              btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+            });
+            showFormMsg(saved ? "Tugas ditambahkan ke hari ini." : "Tugas ditambahkan, tapi browser menolak menyimpan data.", !saved);
+          } else if (date > todayKey()) {
+            showFormMsg("Tugas ditambahkan untuk " + formatLong(date) + ". Tugas itu akan muncul di daftar pada tanggal tersebut.", false);
+          } else {
+            showFormMsg("Tugas ditambahkan untuk " + formatLong(date) + " dan masuk daftar belum selesai.", false);
+          }
+          render();
+          titleInput.focus({ preventScroll: true });
+        });
+
+        dateInput.value = todayKey();
+        render();
+
+        window.setInterval(function () {
+          if (todayKey() !== lastRenderedDay) {
+            if (dateInput.value === lastRenderedDay) dateInput.value = todayKey();
+            render();
+          }
+        }, 60000);
       })();
     </script>
   </body>
