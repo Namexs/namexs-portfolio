@@ -833,8 +833,12 @@
       .view { display: none; }
       .view.active { display: block; }
       .nav-links a.active { color: var(--accent-ink); background: var(--accent); }
+      /* Badge Netlify jangan menutupi menu bawah */
+      a[href*="netlify.com"][style*="position"],
+      div[class*="netlify-badge"], a[class*="netlify-badge"],
+      iframe[src*="netlify"] { display: none !important; }
       .bottom-nav {
-        position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999;
         display: none;
         background: color-mix(in srgb, var(--surface) 94%, transparent);
         backdrop-filter: blur(14px);
@@ -2102,6 +2106,20 @@
         }
         window.addEventListener("hashchange", show);
         show();
+      })();
+    </script>
+    <script>
+      (function () {
+        function bersihkanBadge() {
+          document.querySelectorAll('a[href*="netlify.com"], div, iframe').forEach(function (el) {
+            var teks = (el.textContent || "").trim();
+            if (teks.indexOf("Powered by Netlify") !== -1 && el.children.length <= 2) {
+              el.style.display = "none";
+            }
+          });
+        }
+        bersihkanBadge();
+        new MutationObserver(bersihkanBadge).observe(document.body, { childList: true, subtree: true });
       })();
     </script>
   </body>
