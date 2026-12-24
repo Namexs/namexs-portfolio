@@ -360,6 +360,9 @@
       .footer-row .domain { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
 
 
+      .task-badge { font-weight: 700; }
+      .task-badge.late { color: #b3261e; }
+      .task-badge.soon { color: var(--accent); }
       .file-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 26px; }
       .file-note { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; }
       .file-upload { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -921,24 +924,20 @@
 
           <div class="progres-grid">
             <div>
-              <div class="progres-panel overdue-panel" id="overduePanel" hidden>
-                <h3>Belum selesai kemarin atau sebelumnya</h3>
-                <p class="panel-sub">Tugas lama yang belum beres. Selesaikan sekarang, atau pindahkan ke hari ini.</p>
-                <ul class="task-list" id="overdueList"></ul>
-              </div>
-
               <div class="progres-panel">
-                <h3>Tugas hari ini</h3>
-                <div class="task-filters" role="group" aria-label="Saring tugas hari ini">
+                <h3>Semua tugas</h3>
+                <p class="panel-sub">Semua tugas kelihatan dan bisa dibuka kapan pun, termasuk yang belum waktunya dan yang sudah terlewat.</p>
+                <div class="task-filters" role="group" aria-label="Saring tugas">
                   <button type="button" class="filter-btn active" data-filter="semua" aria-pressed="true">Semua</button>
-                  <button type="button" class="filter-btn" data-filter="belum" aria-pressed="false">Belum</button>
-                  <button type="button" class="filter-btn" data-filter="sedang" aria-pressed="false">Sedang</button>
+                  <button type="button" class="filter-btn" data-filter="hari-ini" aria-pressed="false">Hari ini</button>
+                  <button type="button" class="filter-btn" data-filter="mendatang" aria-pressed="false">Mendatang</button>
+                  <button type="button" class="filter-btn" data-filter="terlewat" aria-pressed="false">Terlewat</button>
                   <button type="button" class="filter-btn" data-filter="selesai" aria-pressed="false">Selesai</button>
                 </div>
                 <ul class="task-list" id="todayList"></ul>
                 <div class="task-empty" id="todayEmpty">
-                  <b id="todayEmptyTitle">Belum ada tugas hari ini</b>
-                  <span id="todayEmptyText">Santai dulu, atau tambahkan tugas pertamamu lewat form di samping.</span>
+                  <b id="todayEmptyTitle">Belum ada tugas</b>
+                  <span id="todayEmptyText">Tambahkan tugas pertamamu lewat form tambah tugas.</span>
                   <br />
                   <button type="button" class="task-btn move" id="emptyAddBtn">Tambah tugas</button>
                 </div>
@@ -1496,8 +1495,6 @@
         var summaryPercent = document.getElementById("summaryPercent");
         var summaryBar = document.getElementById("summaryBar");
         var summaryBarFill = document.getElementById("summaryBarFill");
-        var overduePanel = document.getElementById("overduePanel");
-        var overdueList = document.getElementById("overdueList");
         var todayList = document.getElementById("todayList");
         var todayEmpty = document.getElementById("todayEmpty");
         var todayEmptyTitle = document.getElementById("todayEmptyTitle");
@@ -1621,11 +1618,22 @@
           cat.className = "task-cat";
           cat.textContent = task.category;
           meta.appendChild(cat);
-          if (isOverdue) {
-            var from = document.createElement("span");
-            from.textContent = "dari " + formatShort(task.date) + " " + parseKey(task.date).getFullYear();
-            meta.appendChild(from);
+          var when = document.createElement("span");
+          var today = todayKey();
+          when.textContent = formatShort(task.date) + " " + parseKey(task.date).getFullYear();
+          meta.appendChild(when);
+          var badge = document.createElement("span");
+          if (task.date < today && task.status !== "selesai") {
+            badge.className = "task-badge late";
+            badge.textContent = "Terlewat";
+          } else if (task.date > today) {
+            badge.className = "task-badge soon";
+            badge.textContent = "Mendatang";
+          } else if (task.date === today) {
+            badge.className = "task-badge soon";
+            badge.textContent = "Hari ini";
           }
+          if (badge.textContent) meta.appendChild(badge);
           body.appendChild(meta);
 
           if (task.note) {
@@ -1744,39 +1752,47 @@
           }
           summaryNote.textContent = noteText;
 
-          overduePanel.hidden = overdueTasks.length === 0;
-          overdueList.textContent = "";
-          overdueTasks.forEach(function (task) {
-            overdueList.appendChild(buildTaskItem(task, true));
+          var sorted = tasks.slice().sort(function (a, b) {
+            if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+            return a.createdAt - b.createdAt;
           });
-
-          var visibleTasks = activeFilter === "semua"
-            ? todayTasks
-            : todayTasks.filter(function (t) { return t.status === activeFilter; });
+          var visibleTasks = sorted.filter(function (t) {
+            if (activeFilter === "hari-ini") return t.date === today;
+            if (activeFilter === "mendatang") return t.date > today;
+            if (activeFilter === "terlewat") return t.date < today && t.status !== "selesai";
+            if (activeFilter === "selesai") return t.status === "selesai";
+            return true;
+          });
+          var counts = {
+            "semua": tasks.length,
+            "hari-ini": todayTasks.length,
+            "mendatang": tasks.filter(function (t) { return t.date > today; }).length,
+            "terlewat": overdueTasks.length,
+            "selesai": tasks.filter(function (t) { return t.status === "selesai"; }).length
+          };
+          var labels = { "semua": "Semua", "hari-ini": "Hari ini", "mendatang": "Mendatang", "terlewat": "Terlewat", "selesai": "Selesai" };
+          filterButtons.forEach(function (btn) {
+            var f = btn.getAttribute("data-filter");
+            btn.textContent = labels[f] + " (" + counts[f] + ")";
+          });
           todayList.textContent = "";
           visibleTasks.forEach(function (task) {
-            todayList.appendChild(buildTaskItem(task, false));
+            todayList.appendChild(buildTaskItem(task, task.date < today && task.status !== "selesai"));
           });
 
           if (visibleTasks.length === 0) {
             todayEmpty.hidden = false;
-            if (totalCount === 0) {
-              todayEmptyTitle.textContent = "Belum ada tugas hari ini";
-              todayEmptyText.textContent = "Santai dulu, atau tambahkan tugas pertamamu lewat form tambah tugas.";
-              emptyAddBtn.hidden = false;
-            } else if (activeFilter === "belum") {
-              todayEmptyTitle.textContent = "Tidak ada tugas berstatus Belum";
-              todayEmptyText.textContent = "Semua tugas hari ini sudah mulai dikerjakan atau selesai.";
-              emptyAddBtn.hidden = true;
-            } else if (activeFilter === "sedang") {
-              todayEmptyTitle.textContent = "Tidak ada tugas yang sedang dikerjakan";
-              todayEmptyText.textContent = "Ubah status salah satu tugas jadi Sedang dikerjakan kalau mulai mengerjakannya.";
-              emptyAddBtn.hidden = true;
-            } else {
-              todayEmptyTitle.textContent = "Belum ada tugas yang selesai";
-              todayEmptyText.textContent = "Tandai tugas yang beres supaya muncul di sini.";
-              emptyAddBtn.hidden = true;
-            }
+            var emptyTexts = {
+              "semua": ["Belum ada tugas", "Tambahkan tugas pertamamu lewat form tambah tugas."],
+              "hari-ini": ["Tidak ada tugas hari ini", "Santai dulu, atau tambahkan tugas untuk hari ini."],
+              "mendatang": ["Tidak ada tugas mendatang", "Tugas bertanggal besok atau sesudahnya akan muncul di sini."],
+              "terlewat": ["Tidak ada tugas terlewat", "Semua tugas lama sudah beres. Bagus."],
+              "selesai": ["Belum ada tugas selesai", "Tandai tugas yang beres supaya muncul di sini."]
+            };
+            var et = emptyTexts[activeFilter] || emptyTexts.semua;
+            todayEmptyTitle.textContent = et[0];
+            todayEmptyText.textContent = et[1];
+            emptyAddBtn.hidden = false;
           } else {
             todayEmpty.hidden = true;
           }
@@ -1878,18 +1894,20 @@
           titleInput.value = "";
           noteInput.value = "";
           dateInput.value = todayKey();
-          if (date === todayKey()) {
-            activeFilter = "semua";
-            filterButtons.forEach(function (btn) {
-              var isActive = btn.getAttribute("data-filter") === "semua";
-              btn.classList.toggle("active", isActive);
-              btn.setAttribute("aria-pressed", isActive ? "true" : "false");
-            });
-            showFormMsg(saved ? "Tugas ditambahkan ke hari ini." : "Tugas ditambahkan, tapi browser menolak menyimpan data.", !saved);
+          activeFilter = date === todayKey() ? "hari-ini" : (date > todayKey() ? "mendatang" : "terlewat");
+          filterButtons.forEach(function (btn) {
+            var isActive = btn.getAttribute("data-filter") === activeFilter;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+          });
+          if (!saved) {
+            showFormMsg("Tugas ditambahkan, tapi browser menolak menyimpan data.", true);
+          } else if (date === todayKey()) {
+            showFormMsg("Tugas ditambahkan ke hari ini.", false);
           } else if (date > todayKey()) {
-            showFormMsg("Tugas ditambahkan untuk " + formatLong(date) + ". Tugas itu akan muncul di daftar pada tanggal tersebut.", false);
+            showFormMsg("Tugas ditambahkan untuk " + formatLong(date) + " dan langsung kelihatan di filter Mendatang.", false);
           } else {
-            showFormMsg("Tugas ditambahkan untuk " + formatLong(date) + " dan masuk daftar belum selesai.", false);
+            showFormMsg("Tugas ditambahkan untuk " + formatLong(date) + " dan langsung kelihatan di filter Terlewat.", false);
           }
           render();
           titleInput.focus({ preventScroll: true });
