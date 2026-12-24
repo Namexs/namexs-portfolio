@@ -4,6 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="app-version" content="2026-12-24-menu-terpisah" />
     <meta name="description" content="Portofolio Namexs, guru Matematika, mahasiswa, dan builder proyek Web3 serta konten digital." />
     <link rel="icon" href="data:," />
     <title>Namexs</title>
@@ -824,6 +828,35 @@
         .btn:hover, .social:hover { transform: none; }
         .progres-bar-fill { transition: none; }
       }
+
+      /* Tampilan terpisah per menu */
+      .view { display: none; }
+      .view.active { display: block; }
+      .nav-links a.active { color: var(--accent-ink); background: var(--accent); }
+      .bottom-nav {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+        display: none;
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid var(--line);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      }
+      .bottom-nav a {
+        flex: 1; min-height: 52px; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 2px;
+        border-radius: 14px; color: var(--muted);
+        font-size: 12px; font-weight: 700; text-decoration: none;
+      }
+      .bottom-nav a .ico { font-size: 19px; line-height: 1; }
+      .bottom-nav a.active { color: var(--accent); background: var(--accent-soft); }
+      html.locked .bottom-nav { display: none !important; }
+      .version-note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+      @media (max-width: 820px) {
+        .bottom-nav { display: flex; }
+        .nav-links { display: none; }
+        body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+        footer { padding-bottom: 28px; }
+      }
     </style>
     <script>
       try {
@@ -853,22 +886,22 @@
     </div>
     <header>
       <div class="wrap nav">
-        <a class="brand" href="#atas" aria-label="Namexs, kembali ke atas">
+        <a class="brand" href="#beranda" aria-label="Namexs, ke Beranda">
           <span class="brand-mark" aria-hidden="true">N</span>
           <span>Namexs<small>namexs.loc.cc</small></span>
         </a>
         <nav class="nav-links" aria-label="Navigasi utama">
-          <a href="#progres">Progres</a>
-          <a href="#tentang">Tentang</a>
-          <a href="#fokus">Fokus</a>
-          <a href="#file">File</a>
-          <a href="#proyek">Proyek</a>
-          <a href="#tautan">Tautan</a>
+          <a href="#beranda" data-nav="beranda">Beranda</a>
+          <a href="#tugas" data-nav="tugas">Tugas</a>
+          <a href="#file" data-nav="file">File</a>
+          <a href="#proyek" data-nav="proyek">Proyek</a>
+          <a href="#akun" data-nav="akun">Akun</a>
         </nav>
       </div>
     </header>
 
     <main id="atas">
+      <div class="view" data-view="beranda" id="view-beranda">
       <div class="hero">
         <div class="wrap hero-grid">
           <div>
@@ -880,8 +913,8 @@
               saya membangun proyek Web3 dan membuat konten digital.
             </p>
             <div class="actions">
-              <a class="btn primary" href="#progres">Progres hari ini <span class="arrow" aria-hidden="true">&#8595;</span></a>
-              <a class="btn" href="#proyek">Lihat proyek <span class="arrow" aria-hidden="true">&#8595;</span></a>
+              <a class="btn primary" href="#tugas">Buka tugas <span class="arrow" aria-hidden="true">&#8594;</span></a>
+              <a class="btn" href="#proyek">Lihat proyek <span class="arrow" aria-hidden="true">&#8594;</span></a>
             </div>
           </div>
 
@@ -903,11 +936,85 @@
         </div>
       </div>
 
+      <section id="tentang">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Tentang saya</h2>
+          </div>
+          <div class="about">
+            <p>
+              Sehari-hari saya mengajar <strong>Matematika</strong> dan masih aktif kuliah.
+              Dua hal itu membuat saya terbiasa menjelaskan hal yang rumit dengan cara yang
+              lebih sederhana, baik di depan kelas maupun saat menulis dan membuat konten.
+            </p>
+            <p>
+              Di waktu lain, saya suka mencoba hal baru di dunia <strong>Web3</strong> dan
+              konten digital. Beberapa hasil coba-coba itu saya rapikan jadi proyek yang bisa
+              dibuka dan dipakai orang lain, seperti yang ada di bawah ini.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="fokus">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Fokus saat ini</h2>
+            <p>Tiga hal yang paling banyak mengisi waktu saya sekarang.</p>
+          </div>
+          <div class="focus">
+            <div class="focus-row">
+              <span class="no">01</span>
+              <h3>Pendidikan</h3>
+              <p>Mengajar Matematika di MTs Nurul Hasanah sambil menyelesaikan kuliah di Universitas Madani Nusantara.</p>
+            </div>
+            <div class="focus-row">
+              <span class="no">02</span>
+              <h3>Web3</h3>
+              <p>Membangun dan menguji proyek berbasis blockchain, terutama seputar identitas dan reputasi on-chain untuk agen.</p>
+            </div>
+            <div class="focus-row">
+              <span class="no">03</span>
+              <h3>Konten digital</h3>
+              <p>Mengelola akun konten keseharian dan menyiapkan alat bantu sederhana untuk membuat video pendek.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="tautan">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Temukan saya</h2>
+            <p>Cara paling gampang mengikuti yang sedang saya kerjakan.</p>
+          </div>
+          <div class="socials">
+            <a class="social" href="https://github.com/Namexs" target="_blank" rel="noopener">
+              <b>GitHub</b>
+              <span>github.com/Namexs</span>
+              <span class="go">Buka profil &#8599;</span>
+            </a>
+            <a class="social" href="https://x.com/ngaidrop" target="_blank" rel="noopener">
+              <b>X</b>
+              <span>x.com/ngaidrop</span>
+              <span class="go">Buka profil &#8599;</span>
+            </a>
+            <a class="social" href="https://www.threads.com/@diarysore.id" target="_blank" rel="noopener">
+              <b>Threads</b>
+              <span>threads.com/@diarysore.id</span>
+              <span class="go">Buka Diary Sore &#8599;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      </div>
+      <div class="view" data-view="tugas" id="view-tugas">
       <section id="progres">
         <div class="wrap">
           <div class="section-head">
-            <h2>Progres harian</h2>
-            <p>Catat tugasmu, tandai yang sudah beres, dan lihat sisa pekerjaan hari ini dengan cepat.</p>
+            <h2>Tugas</h2>
+            <p>Semua tugasmu di satu menu ini, termasuk yang belum waktunya dan yang sudah terlewat.</p>
           </div>
 
           <div class="progres-summary">
@@ -987,81 +1094,13 @@
                 <ul class="history-list" id="historyList"></ul>
               </div>
 
-              <div class="progres-panel">
-                <h3>Ganti sandi</h3>
-                <p class="password-status" id="passwordStatus">Saat ini gerbang sandi memakai sandi bawaan.</p>
-                <form class="task-form" id="changePasswordForm" novalidate>
-                  <div class="field">
-                    <label for="newPassword">Sandi baru</label>
-                    <div class="password-field">
-                      <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" placeholder="Minimal 4 karakter" required />
-                      <button class="toggle-password" type="button" aria-controls="newPassword" aria-pressed="false" aria-label="Lihat sandi baru" title="Lihat sandi baru"><svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg></button>
-                    </div>
-                  </div>
-                  <div class="field">
-                    <label for="confirmPassword">Ulangi sandi baru</label>
-                    <div class="password-field">
-                      <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Ketik lagi sandi barunya" required />
-                      <button class="toggle-password" type="button" aria-controls="confirmPassword" aria-pressed="false" aria-label="Lihat ulangan sandi baru" title="Lihat ulangan sandi baru"><svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg></button>
-                    </div>
-                  </div>
-                  <p class="form-msg" id="changePasswordMsg" role="status" aria-live="polite" hidden></p>
-                  <button class="add-btn" type="submit">Simpan sandi baru</button>
-                </form>
-                <button class="reset-btn" type="button" id="resetPasswordBtn">Kembali ke sandi bawaan</button>
-                <p class="storage-note">Sandi baru hanya berlaku di browser perangkat ini dan disimpan dalam bentuk hash, bukan sandi aslinya. Di perangkat lain gerbangnya tetap memakai sandi bawaan. Kalau lupa sandi baru, hapus data browser situs ini supaya kembali ke sandi bawaan.</p>
-              </div>
+
           </div>
         </div>
       </section>
 
-      <section id="tentang">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Tentang saya</h2>
-          </div>
-          <div class="about">
-            <p>
-              Sehari-hari saya mengajar <strong>Matematika</strong> dan masih aktif kuliah.
-              Dua hal itu membuat saya terbiasa menjelaskan hal yang rumit dengan cara yang
-              lebih sederhana, baik di depan kelas maupun saat menulis dan membuat konten.
-            </p>
-            <p>
-              Di waktu lain, saya suka mencoba hal baru di dunia <strong>Web3</strong> dan
-              konten digital. Beberapa hasil coba-coba itu saya rapikan jadi proyek yang bisa
-              dibuka dan dipakai orang lain, seperti yang ada di bawah ini.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="fokus">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Fokus saat ini</h2>
-            <p>Tiga hal yang paling banyak mengisi waktu saya sekarang.</p>
-          </div>
-          <div class="focus">
-            <div class="focus-row">
-              <span class="no">01</span>
-              <h3>Pendidikan</h3>
-              <p>Mengajar Matematika di MTs Nurul Hasanah sambil menyelesaikan kuliah di Universitas Madani Nusantara.</p>
-            </div>
-            <div class="focus-row">
-              <span class="no">02</span>
-              <h3>Web3</h3>
-              <p>Membangun dan menguji proyek berbasis blockchain, terutama seputar identitas dan reputasi on-chain untuk agen.</p>
-            </div>
-            <div class="focus-row">
-              <span class="no">03</span>
-              <h3>Konten digital</h3>
-              <p>Mengelola akun konten keseharian dan menyiapkan alat bantu sederhana untuk membuat video pendek.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
+      </div>
+      <div class="view" data-view="file" id="view-file">
       <section id="file">
         <div class="wrap">
           <div class="section-head">
@@ -1081,6 +1120,8 @@
         </div>
       </section>
 
+      </div>
+      <div class="view" data-view="proyek" id="view-proyek">
       <section id="proyek">
         <div class="wrap">
           <div class="section-head">
@@ -1194,37 +1235,56 @@
         </div>
       </section>
 
-      <section id="tautan">
+      </div>
+      <div class="view" data-view="akun" id="view-akun">
+      <section id="akun-section">
         <div class="wrap">
           <div class="section-head">
-            <h2>Temukan saya</h2>
-            <p>Cara paling gampang mengikuti yang sedang saya kerjakan.</p>
+            <h2>Akun</h2>
+            <p>Pengaturan sandi untuk gerbang portofolio ini.</p>
           </div>
-          <div class="socials">
-            <a class="social" href="https://github.com/Namexs" target="_blank" rel="noopener">
-              <b>GitHub</b>
-              <span>github.com/Namexs</span>
-              <span class="go">Buka profil &#8599;</span>
-            </a>
-            <a class="social" href="https://x.com/ngaidrop" target="_blank" rel="noopener">
-              <b>X</b>
-              <span>x.com/ngaidrop</span>
-              <span class="go">Buka profil &#8599;</span>
-            </a>
-            <a class="social" href="https://www.threads.com/@diarysore.id" target="_blank" rel="noopener">
-              <b>Threads</b>
-              <span>threads.com/@diarysore.id</span>
-              <span class="go">Buka Diary Sore &#8599;</span>
-            </a>
-          </div>
+              <div class="progres-panel">
+                <h3>Ganti sandi</h3>
+                <p class="password-status" id="passwordStatus">Saat ini gerbang sandi memakai sandi bawaan.</p>
+                <form class="task-form" id="changePasswordForm" novalidate>
+                  <div class="field">
+                    <label for="newPassword">Sandi baru</label>
+                    <div class="password-field">
+                      <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" placeholder="Minimal 4 karakter" required />
+                      <button class="toggle-password" type="button" aria-controls="newPassword" aria-pressed="false" aria-label="Lihat sandi baru" title="Lihat sandi baru"><svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg></button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="confirmPassword">Ulangi sandi baru</label>
+                    <div class="password-field">
+                      <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Ketik lagi sandi barunya" required />
+                      <button class="toggle-password" type="button" aria-controls="confirmPassword" aria-pressed="false" aria-label="Lihat ulangan sandi baru" title="Lihat ulangan sandi baru"><svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg></button>
+                    </div>
+                  </div>
+                  <p class="form-msg" id="changePasswordMsg" role="status" aria-live="polite" hidden></p>
+                  <button class="add-btn" type="submit">Simpan sandi baru</button>
+                </form>
+                <button class="reset-btn" type="button" id="resetPasswordBtn">Kembali ke sandi bawaan</button>
+                <p class="storage-note">Sandi baru hanya berlaku di browser perangkat ini dan disimpan dalam bentuk hash, bukan sandi aslinya. Di perangkat lain gerbangnya tetap memakai sandi bawaan. Kalau lupa sandi baru, hapus data browser situs ini supaya kembali ke sandi bawaan.</p>
+              </div>
+          <p class="version-note">Versi tampilan: menu terpisah, 24 Desember 2026. Kalau tampilan masih versi lama, tutup tab ini lalu buka lagi alamatnya, atau tarik halaman ke bawah untuk memuat ulang.</p>
         </div>
       </section>
+
+      </div>
     </main>
 
+    <nav class="bottom-nav" aria-label="Menu utama">
+      <a href="#beranda" data-nav="beranda"><span class="ico" aria-hidden="true">&#8962;</span>Beranda</a>
+      <a href="#tugas" data-nav="tugas"><span class="ico" aria-hidden="true">&#10003;</span>Tugas</a>
+      <a href="#file" data-nav="file"><span class="ico" aria-hidden="true">&#128193;</span>File</a>
+      <a href="#proyek" data-nav="proyek"><span class="ico" aria-hidden="true">&#9733;</span>Proyek</a>
+      <a href="#akun" data-nav="akun"><span class="ico" aria-hidden="true">&#128100;</span>Akun</a>
+    </nav>
     <footer>
       <div class="wrap footer-row">
         <span><b>Namexs</b> &middot; Guru Matematika dan builder</span>
-        <span class="domain">namexs.loc.cc</span>
+        <span class="domain">namexs.loc.cc &middot; versi menu terpisah 24 Des 2026</span>
       </div>
     </footer>
     <script>
@@ -2016,6 +2076,32 @@
           }).catch(function () { say("Gagal menyimpan. Ruang penyimpanan browser mungkin penuh.", true); });
         });
         render();
+      })();
+    </script>
+
+    <script>
+      (function () {
+        var aliases = { "": "beranda", atas: "beranda", tentang: "beranda", fokus: "beranda", tautan: "beranda", progres: "tugas" };
+        var views = ["beranda", "tugas", "file", "proyek", "akun"];
+        function current() {
+          var h = (location.hash || "").replace(/^#/, "").toLowerCase();
+          if (aliases.hasOwnProperty(h)) h = aliases[h];
+          return views.indexOf(h) >= 0 ? h : "beranda";
+        }
+        function show() {
+          var name = current();
+          document.querySelectorAll(".view").forEach(function (el) {
+            el.classList.toggle("active", el.getAttribute("data-view") === name);
+          });
+          document.querySelectorAll("[data-nav]").forEach(function (a) {
+            var on = a.getAttribute("data-nav") === name;
+            a.classList.toggle("active", on);
+            if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+          });
+          window.scrollTo(0, 0);
+        }
+        window.addEventListener("hashchange", show);
+        show();
       })();
     </script>
   </body>
