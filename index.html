@@ -359,6 +359,23 @@
       .footer-row b { color: var(--ink); }
       .footer-row .domain { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
 
+
+      .file-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 26px; }
+      .file-note { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; }
+      .file-upload { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .file-upload input[type="file"] { max-width: 100%; font: inherit; font-size: 14px; }
+      .file-msg { margin: 14px 0 0; font-size: 14.5px; }
+      .file-msg.error { color: #b3261e; }
+      .file-list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+      .file-item { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+      .file-meta { min-width: 0; }
+      .file-meta b { display: block; word-break: break-word; }
+      .file-meta span { color: var(--muted); font-size: 13.5px; }
+      .file-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .file-actions button, .file-actions a { font: inherit; font-size: 14px; font-weight: 700; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; text-decoration: none; }
+      .file-empty { color: var(--muted); margin: 18px 0 0; }
+      .project .status { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--accent); }
+
       .progres-summary {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
@@ -841,6 +858,7 @@
           <a href="#progres">Progres</a>
           <a href="#tentang">Tentang</a>
           <a href="#fokus">Fokus</a>
+          <a href="#file">File</a>
           <a href="#proyek">Proyek</a>
           <a href="#tautan">Tautan</a>
         </nav>
@@ -1044,11 +1062,31 @@
         </div>
       </section>
 
+
+      <section id="file">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>File saya</h2>
+            <p>Upload dan simpan file langsung dari HP.</p>
+          </div>
+          <div class="file-panel">
+            <p class="file-note">File tersimpan di browser perangkat ini saja, tidak terunggah ke server. Kalau ganti HP atau data browser dibersihkan, file di sini tidak ikut. Maksimal 25 MB per file.</p>
+            <div class="file-upload">
+              <input type="file" id="fileInput" multiple aria-label="Pilih file untuk diupload" />
+              <button class="btn primary" type="button" id="fileUploadBtn">Upload file</button>
+            </div>
+            <p class="file-msg" id="fileMsg" role="status" aria-live="polite"></p>
+            <ul class="file-list" id="fileList"></ul>
+            <p class="file-empty" id="fileEmpty">Belum ada file tersimpan di perangkat ini.</p>
+          </div>
+        </div>
+      </section>
+
       <section id="proyek">
         <div class="wrap">
           <div class="section-head">
-            <h2>Proyek pilihan</h2>
-            <p>Yang sedang saya kerjakan dan bisa dilihat langsung.</p>
+            <h2>Semua proyek saya</h2>
+            <p>Yang sedang dan sudah saya kerjakan.</p>
           </div>
 
           <div class="projects">
@@ -1067,6 +1105,7 @@
                 <span>Reputasi on-chain</span>
                 <span>Platform web</span>
               </div>
+              <span class="status">Status: terkirim di testnet untuk hackathon Binance Agent ID</span>
               <div class="project-links">
                 <a href="https://agenthub-nine-nu.vercel.app" target="_blank" rel="noopener">Buka AGENTHUB <span aria-hidden="true">&#8599;</span></a>
                 <a class="ghost" href="https://github.com/Namexs/agenthub" target="_blank" rel="noopener">Lihat di GitHub <span aria-hidden="true">&#8599;</span></a>
@@ -1088,6 +1127,7 @@
                 <span>Threads</span>
                 <span>diarysore.id</span>
               </div>
+              <span class="status">Status: aktif posting tiap hari</span>
               <div class="project-links">
                 <a href="https://www.threads.com/@diarysore.id" target="_blank" rel="noopener">Buka di Threads <span aria-hidden="true">&#8599;</span></a>
               </div>
@@ -1107,9 +1147,49 @@
                 <span>GitHub</span>
                 <span>Alat bantu</span>
               </div>
+              <span class="status">Status: terbuka di GitHub</span>
               <div class="project-links">
                 <a href="https://github.com/Namexs/reel-skills" target="_blank" rel="noopener">Lihat di GitHub <span aria-hidden="true">&#8599;</span></a>
               </div>
+            </article>
+            <article class="project">
+              <div class="project-head">
+                <h3>Portofolio Namexs</h3>
+                <span class="kind">Web</span>
+              </div>
+              <p>Situs pribadi ini, lengkap dengan gerbang sandi, progres harian, dan penyimpanan file di perangkat.</p>
+              <span class="status">Status: live di namexs.loc.cc</span>
+              <div class="project-links">
+                <a href="https://namexs.loc.cc/" target="_blank" rel="noopener">Buka situs <span aria-hidden="true">&#8599;</span></a>
+                <a href="https://github.com/Namexs/namexs-portfolio" target="_blank" rel="noopener">Lihat di GitHub <span aria-hidden="true">&#8599;</span></a>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-head">
+                <h3>Video pendek</h3>
+                <span class="kind">Konten</span>
+              </div>
+              <p>Eksperimen video vertikal, dari taman tropis empat sudut pandang, gang pasar saat hujan, sampai tips rumah di lahan miring gaya isometrik.</p>
+              <span class="status">Status: beberapa video selesai dibuat</span>
+            </article>
+
+            <article class="project">
+              <div class="project-head">
+                <h3>Materi dan administrasi madrasah</h3>
+                <span class="kind">Mengajar</span>
+              </div>
+              <p>Dokumen dan bahan ajar Matematika untuk MTs Nurul Hasanah, termasuk AD/ART, rencana kerja madrasah, tugas remidi, dan template katrol nilai.</p>
+              <span class="status">Status: dipakai untuk kebutuhan madrasah</span>
+            </article>
+
+            <article class="project">
+              <div class="project-head">
+                <h3>Monkey Coin</h3>
+                <span class="kind">Web3</span>
+              </div>
+              <p>Konsep token yang masih disiapkan, mulai dari deskripsi sampai perlengkapan peluncurannya.</p>
+              <span class="status">Status: masih draf, belum diluncurkan</span>
             </article>
           </div>
         </div>
@@ -1824,6 +1904,100 @@
             render();
           }
         }, 60000);
+      })();
+    </script>
+
+    <script>
+      (function () {
+        var MAX = 25 * 1024 * 1024;
+        var input = document.getElementById("fileInput");
+        var btn = document.getElementById("fileUploadBtn");
+        var list = document.getElementById("fileList");
+        var empty = document.getElementById("fileEmpty");
+        var msg = document.getElementById("fileMsg");
+        if (!input || !btn || !list) return;
+        function say(t, err) { msg.textContent = t; msg.className = "file-msg" + (err ? " error" : ""); }
+        function fmtSize(n) {
+          if (n < 1024) return n + " B";
+          if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+          return (n / 1024 / 1024).toFixed(2) + " MB";
+        }
+        function db() {
+          return new Promise(function (res, rej) {
+            var r = indexedDB.open("namexs-files-v1", 1);
+            r.onupgradeneeded = function () { r.result.createObjectStore("files", { keyPath: "id", autoIncrement: true }); };
+            r.onsuccess = function () { res(r.result); };
+            r.onerror = function () { rej(r.error); };
+          });
+        }
+        function tx(mode, fn) {
+          return db().then(function (d) {
+            return new Promise(function (res, rej) {
+              var t = d.transaction("files", mode);
+              var out = fn(t.objectStore("files"));
+              t.oncomplete = function () { res(out && out.result); };
+              t.onerror = function () { rej(t.error); };
+            });
+          });
+        }
+        function render() {
+          tx("readonly", function (st) { return st.getAll(); }).then(function (rows) {
+            rows = (rows || []).sort(function (a, b) { return b.addedAt - a.addedAt; });
+            list.innerHTML = "";
+            empty.hidden = rows.length > 0;
+            rows.forEach(function (row) {
+              var li = document.createElement("li");
+              li.className = "file-item";
+              var meta = document.createElement("div");
+              meta.className = "file-meta";
+              var b = document.createElement("b"); b.textContent = row.name;
+              var sp = document.createElement("span");
+              sp.textContent = fmtSize(row.size) + " · " + new Date(row.addedAt).toLocaleString("id-ID");
+              meta.appendChild(b); meta.appendChild(sp);
+              var act = document.createElement("div"); act.className = "file-actions";
+              var url = URL.createObjectURL(row.blob);
+              var open = document.createElement("a");
+              open.href = url; open.target = "_blank"; open.rel = "noopener"; open.textContent = "Buka";
+              var dl = document.createElement("a");
+              dl.href = url; dl.download = row.name; dl.textContent = "Unduh";
+              var del = document.createElement("button");
+              del.type = "button"; del.textContent = "Hapus";
+              del.addEventListener("click", function () {
+                if (!confirm("Hapus file " + row.name + " dari perangkat ini?")) return;
+                tx("readwrite", function (st) { return st.delete(row.id); }).then(function () {
+                  say("File " + row.name + " dihapus."); render();
+                }).catch(function () { say("Gagal menghapus file.", true); });
+              });
+              act.appendChild(open); act.appendChild(dl); act.appendChild(del);
+              li.appendChild(meta); li.appendChild(act);
+              list.appendChild(li);
+            });
+          }).catch(function () { say("Browser ini tidak bisa membuka penyimpanan file.", true); });
+        }
+        btn.addEventListener("click", function () {
+          var files = Array.prototype.slice.call(input.files || []);
+          if (!files.length) { say("Pilih file dulu, lalu tekan Upload file.", true); return; }
+          var big = files.filter(function (f) { return f.size > MAX; });
+          if (big.length) {
+            say("File " + big[0].name + " ukurannya " + fmtSize(big[0].size) + ", lewat batas 25 MB per file. File itu tidak disimpan.", true);
+            return;
+          }
+          say("Menyimpan " + files.length + " file di perangkat ini...");
+          var chain = Promise.resolve();
+          files.forEach(function (f) {
+            chain = chain.then(function () {
+              return tx("readwrite", function (st) {
+                return st.add({ name: f.name, size: f.size, type: f.type, addedAt: Date.now(), blob: f });
+              });
+            });
+          });
+          chain.then(function () {
+            input.value = "";
+            say(files.length + " file tersimpan di perangkat ini.");
+            render();
+          }).catch(function () { say("Gagal menyimpan. Ruang penyimpanan browser mungkin penuh.", true); });
+        });
+        render();
       })();
     </script>
   </body>
