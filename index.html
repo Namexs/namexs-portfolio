@@ -856,9 +856,9 @@
       html.locked .bottom-nav { display: none !important; }
       .version-note { color: var(--muted); font-size: 13px; margin-top: 18px; }
       @media (max-width: 820px) {
-        .bottom-nav { display: flex; }
+        .bottom-nav { display: flex; bottom: 64px; margin: 0 10px; border: 1px solid var(--line); border-radius: 18px; }
         .nav-links { display: none; }
-        body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+        body { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
         footer { padding-bottom: 28px; }
       }
     </style>
